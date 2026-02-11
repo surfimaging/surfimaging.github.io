@@ -335,11 +335,12 @@
       z-index: 2000;
       left: 0;
       top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.8);
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.9);
       animation: fadeIn 0.3s ease;
     }
+
 
     @keyframes fadeIn {
       from { opacity: 0; }
@@ -354,20 +355,26 @@
 
     .modal-content {
       position: relative;
-      background-color: white;
+      background: transparent;
       padding: 0;
-      border-radius: 8px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-      max-width: 90vw;
-      max-height: 90vh;
-      overflow: auto;
+      border-radius: 0;
+      box-shadow: none;
+
+      max-width: 95vw;
+      max-height: 95vh;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .modal-content img {
-      width: 100%;
+      max-width: 95vw;
+      max-height: 95vh;
+      width: auto;
       height: auto;
+      object-fit: contain;
       display: block;
-      border-radius: 8px;
     }
 
     .modal-close {
@@ -462,6 +469,10 @@
  
   <!-- 7-Image Gallery Grid -->
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+    <div style="background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+      <img src="assets/whx-dubai/00.jpg" class="gallery-image" onclick="openModal('assets/whx-dubai/00.jpg')" style="width: 100%; height: 200px; object-fit: cover;">
+    </div>
+
     <div style="background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
       <img src="assets/whx-dubai/01.jpg" class="gallery-image" onclick="openModal('assets/whx-dubai/01.jpg')" style="width: 100%; height: 200px; object-fit: cover;">
     </div>
