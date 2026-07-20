@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surf Viewer on Azure | SurfImaging.ai</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo-small.svg">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7fa;
+      color: #333;
+      line-height: 1.7;
+      font-size: 1.08rem;
+    }
+    header {
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    .header-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .header-logo img {
+      width: 72px;
+      height: auto;
+    }
+    .header-logo h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+    .header-subtitle {
+      margin-top: 0.75rem;
+      font-size: 1.1rem;
+      opacity: 0.92;
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+    .card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      color: #0a3d62;
+      margin-top: 0;
+      font-size: 1.8rem;
+    }
+    h3 {
+      color: #173b57;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+    p, li {
+      font-size: 1.05rem;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    a {
+      color: #0a57d1;
+    }
+    .meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.96rem;
+      color: #4a5568;
+      margin-bottom: 1rem;
+    }
+    .notice {
+      border-left: 4px solid #0a57d1;
+      background: #eef5ff;
+      padding: 1rem 1.1rem;
+      border-radius: 8px;
+    }
+    code {
+      background: #edf2f7;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+    footer {
+      background-color: #0033ff;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.96rem;
+    }
+    @media (max-width: 640px) {
+      body {
+        font-size: 1rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+      .header-logo h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-logo">
+    <img src="../../assets/logo.svg" alt="SurfImaging.ai logo">
+    <h1>Surf Viewer on Azure</h1>
+  </div>
+  <div class="header-subtitle">Deployment guidance, prerequisites, and support links for Azure Marketplace customers</div>
+</header>
+<main>
+  <section class="card">
+    <div class="meta">
+      <span><strong>Last updated:</strong> July 20, 2026</span>
+      <span><strong>Applies to:</strong> Surf Viewer Azure offer</span>
+    </div>
+    <div class="notice">
+      Use this page as the current landing page for Azure deployment instructions. It is intended to be linked from the Microsoft Marketplace offer description and can be expanded over time without changing the offer URL.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Prerequisites</h2>
+    <ul>
+      <li>Use a subscription that can deploy Azure Functions on the <code>Y1</code> Consumption plan in the target region.</li>
+      <li>Confirm Azure Health Data Services / DICOM service is available in the region you plan to use.</li>
+      <li>Make sure you have permission to create resource groups, managed applications, app services, storage accounts, and Entra app-related resources required by your deployment flow.</li>
+      <li>Sign in to Azure CLI and select the target subscription before deployment.</li>
+      <li>Register the required Azure resource providers and wait until each one reaches <code>Registered</code>.</li>
+      <li>Make sure the Azure subscription has quota to deploy a <code>Y1</code> App Service plan.</li>
+    </ul>
+    <pre><code>az login
+az account set --subscription "&lt;your-subscription-name-or-id&gt;"
+
+$namespaces = @(
+  "Microsoft.Web",
+  "Microsoft.Storage",
+  "Microsoft.HealthcareApis",
+  "Microsoft.Communication",
+  "Microsoft.ManagedIdentity",
+  "Microsoft.KeyVault",
+  "Microsoft.EventGrid",
+  "Microsoft.Insights",
+  "Microsoft.OperationalInsights"
+)
+foreach ($ns in $namespaces) {
+  az provider register --namespace $ns | Out-Null
+}
+foreach ($ns in $namespaces) {
+  do {
+    $state = az provider show --namespace $ns --query registrationState -o tsv
+    Write-Host "$ns = $state"
+    if ($state -ne "Registered") {
+      Start-Sleep -Seconds 5
+    }
+  } while ($state -ne "Registered")
+}</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>Deployment Notes</h2>
+    <ul>
+      <li>Marketplace deployment can fail early if a required provider is not registered, even when the offer itself is valid.</li>
+      <li>Some subscriptions, especially newly upgraded or restricted subscriptions, may also need enough quota and regional availability for the selected plan and related resources.</li>
+      <li>Customer data stays in the customer's Azure environment by design. Surf Viewer is customer-hosted.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Post-Deployment Steps</h2>
+    <p>Open the Surf Viewer application root URL for the deployment:</p>
+    <p><a href="https://your-function-app-name.azurewebsites.net/">https://your-function-app-name.azurewebsites.net/</a></p>
+    <p>If setup is incomplete, Surf Viewer will automatically take you to administrator bootstrap. After setup is complete, the same URL opens the viewer.</p>
+  </section>
+
+  <section class="card">
+    <h2>Documentation Roadmap</h2>
+    <p>This page is a stable documentation entry point. Additional sections can be added here later, such as:</p>
+    <ul>
+      <li>step-by-step deployment walkthroughs</li>
+      <li>tenant and Entra onboarding instructions</li>
+      <li>post-deployment admin setup</li>
+      <li>troubleshooting common Marketplace deployment failures</li>
+      <li>upgrade and maintenance guidance</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  SurfImaging.ai | Azure deployment guidance for Surf Viewer
+</footer>
+</body>
+</html>
+
