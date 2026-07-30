@@ -45,6 +45,53 @@
       font-size: 1.5rem;
       line-height: 1.6;
     }
+    .announcement {
+      background: linear-gradient(180deg, #f6fbff 0%, #eef6ff 100%);
+      border: 1px solid #cfe0f7;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .announcement h2 {
+      margin-top: 0;
+    }
+    .announcement p {
+      font-size: 1.18rem;
+      line-height: 1.65;
+      margin: 0.85rem 0;
+    }
+    .announcement ul {
+      padding-left: 1.5rem;
+      margin: 1rem 0;
+    }
+    .announcement li {
+      font-size: 1.1rem;
+      margin-bottom: 0.7rem;
+    }
+    .quickstart-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .quickstart-links a {
+      display: inline-block;
+      text-decoration: none;
+      padding: 0.85rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .quickstart-links .primary {
+      background: #0a57d1;
+      color: white;
+    }
+    .quickstart-links .secondary {
+      background: white;
+      color: #0a3d62;
+      border: 1px solid #d9e3ee;
+    }
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -448,6 +495,29 @@
 </nav>
 
 <section id="why">
+  <div class="announcement">
+    <h2>SurfViewer on AWS and Azure Marketplace</h2>
+    <p><strong>SurfViewer is now available on AWS and Azure Marketplace.</strong></p>
+    <p><strong>Built on top of OHIF Viewer, SurfViewer transforms a diagnostic viewer into an enterprise-grade medical imaging collaboration platform.</strong></p>
+    <p><strong>Key capabilities include:</strong></p>
+    <ul>
+      <li><strong>Enterprise authentication, Role-Based and Attribute-Based Access Control (RBAC/ABAC)</strong></li>
+      <li><strong>Comprehensive audit logging for secure data access</strong></li>
+      <li><strong>Holistic image sharing: securely share not only DICOM studies, but also entire reading sessions and collaborative workspaces</strong></li>
+      <li><strong>Resume your work from any device</strong></li>
+      <li><strong>Real-time collaboration while preserving annotations, measurements, layouts, and workflow state</strong></li>
+      <li><strong>Customer-controlled deployment within your own AWS or Azure subscription</strong></li>
+    </ul>
+    <p><strong>SurfViewer moves beyond image sharing to secure workspace sharing, enabling radiologists and clinicians to collaborate as naturally as they do in modern online meetings, without compromising security, privacy, or image quality.</strong></p>
+    <p><strong>SurfViewer is buyer-hosted and subscription-free. For light to moderate workloads, the serverless architecture is designed to keep cloud infrastructure costs very low.</strong></p>
+    <p><strong>SurfViewer is currently intended for research, education, software evaluation, and investigation. It is not intended for clinical diagnosis or medical decision-making.</strong></p>
+    <p><strong>If you're a radiologist, clinician, researcher, healthcare IT professional, or developer interested in medical imaging collaboration, we'd love for you to give SurfViewer a try and share your feedback.</strong></p>
+    <p><strong>Your ideas will help shape the next generation of collaborative medical imaging.</strong></p>
+    <div class="quickstart-links">
+      <a class="primary" href="surfviewer/aws/QuickStart/index.html">Open AWS Quick Start</a>
+      <a class="secondary" href="surfviewer/azure/QuickStart/index.html">Open Azure Quick Start</a>
+    </div>
+  </div>
   <h2>Why SurfImaging?</h2>
   <p>SurfImaging reduces radiologists’ workload by integrating AI directly into medical imaging workflows. Our cloud-native platform ensures high-performance imaging across compute, storage, and AI services—accessible from any device, anywhere.</p>
 

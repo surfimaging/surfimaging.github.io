@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azure Quick Start | Surf Viewer</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo-small.svg">
+  <style>
+    :root {
+      --bg: #eef4f8;
+      --panel: #ffffff;
+      --ink: #213547;
+      --muted: #53657a;
+      --brand: #0b5cab;
+      --brand-dark: #0d2745;
+      --accent: #19a974;
+      --line: #d8e2ec;
+      --shadow: 0 18px 38px rgba(13, 39, 69, 0.12);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(25, 169, 116, 0.14), transparent 24%),
+        linear-gradient(180deg, #f7fbfe 0%, var(--bg) 100%);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    a {
+      color: var(--brand);
+    }
+    header {
+      background: linear-gradient(135deg, #0d2745, #0b5cab 60%, #2f80d1);
+      color: #fff;
+      padding: 3rem 1.5rem 2.5rem;
+    }
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand-row img {
+      width: 78px;
+      height: auto;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      line-height: 1.15;
+    }
+    .hero p {
+      max-width: 820px;
+      margin: 1rem 0 0;
+      font-size: 1.12rem;
+      opacity: 0.96;
+    }
+    .hero-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-top: 1.4rem;
+    }
+    .hero-links a {
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .hero-links .primary {
+      background: #fff;
+      color: var(--brand-dark);
+    }
+    .hero-links .secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+    .summary,
+    .step,
+    .checklist {
+      background: var(--panel);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+    .summary-grid,
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .summary-item,
+    .checklist-item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem 1.05rem;
+      background: linear-gradient(180deg, #ffffff, #f8fbfd);
+    }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 0.6rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.9rem;
+      color: var(--brand-dark);
+    }
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.35rem;
+      color: var(--brand-dark);
+    }
+    p,
+    li {
+      font-size: 1.03rem;
+    }
+    ul,
+    ol {
+      margin: 0.7rem 0 0;
+      padding-left: 1.35rem;
+    }
+    .meta {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.75rem;
+    }
+    .step-header {
+      display: flex;
+      gap: 1rem;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .step-number {
+      min-width: 3rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--brand);
+      line-height: 1;
+    }
+    .step-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.55fr) minmax(560px, 1.45fr);
+      gap: 1.4rem;
+      align-items: start;
+    }
+    .shot {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .shot-stack {
+      display: grid;
+      gap: 1rem;
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .shot figcaption {
+      padding: 0.9rem 1rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+      border-top: 1px solid var(--line);
+      background: #fbfdff;
+    }
+    .callout {
+      border-left: 4px solid var(--brand);
+      background: #eff6ff;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+    footer {
+      padding: 1.75rem 1.5rem 2.4rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    @media (max-width: 860px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .step-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary,
+      .step,
+      .checklist {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div class="brand-row">
+      <img src="../../../assets/logo.svg" alt="SurfImaging.ai logo">
+      <h1>Azure Surf Viewer Quick Start</h1>
+    </div>
+    <p>Follow this quick start guide to deploy Surf Viewer from Azure Marketplace, complete the initial bootstrap, onboard your organization, ingest DICOM studies, open a collaborative workspace, and share it with both internal and external participants.</p>
+    <div class="hero-links">
+      <a class="primary" href="../index.html">Back to Azure Landing Page</a>
+      <a class="secondary" href="mailto:innovation@surfimaging.ai">Contact SurfImaging Support</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="checklist">
+    <h2>Prerequisites</h2>
+    <div class="checklist-grid">
+      <div class="checklist-item">Use an Azure subscription. If you do not already have one, you can <a href="https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account?icid=sap" target="_blank" rel="noopener noreferrer">create an Azure free account</a>.</div>
+      <div class="checklist-item">Make sure you have Azure deployment permissions and at least one administrator account ready for bootstrap and onboarding.</div>
+      <div class="checklist-item">Confirm Azure Health Data Services are available in the region you plan to use by checking the <a href="https://azure.microsoft.com/en-us/explore/global-infrastructure/products-by-region/table" target="_blank" rel="noopener noreferrer">Azure products by region table</a>.</div>
+      <div class="checklist-item">Before deployment, sign in to Azure CLI, select the target subscription, and register the required resource providers. For the command list, see the <a href="../index.html#prerequisites">Azure landing page prerequisites</a>.</div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">1</div>
+      <div>
+        <span class="eyebrow">Marketplace</span>
+        <h2>Find the Surf Viewer offer in Azure Marketplace</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Open Azure Marketplace and locate the Surf Viewer offer.</li>
+          <li>Review the offer summary to confirm you are deploying the correct managed application.</li>
+          <li>Select the offer to start deployment.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./01SurfViewerOnMarketPlace.png" alt="Surf Viewer offer in Azure Marketplace">
+        <figcaption>Surf Viewer listed in Azure Marketplace.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">2</div>
+      <div>
+        <span class="eyebrow">Deployment</span>
+        <h2>Start creation of the managed application</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Select <strong>Create</strong> from the offer page.</li>
+          <li>Open the Marketplace deployment form for Surf Viewer.</li>
+          <li>Begin the guided setup for your Azure environment.</li>
+        </ol>
+        <div class="callout">Use a naming convention your operations team can easily recognize later for support, automation, and audit work.</div>
+      </div>
+      <figure class="shot">
+        <img src="./02SurfViewerCreate.png" alt="Surf Viewer create button in Azure Marketplace">
+        <figcaption>Start creation from the Marketplace offer page.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">3</div>
+      <div>
+        <span class="eyebrow">Configuration</span>
+        <h2>Create a resource group, select the region, and set the prefix</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Choose the subscription and create a new resource group if needed.</li>
+          <li>Select the Azure region where you want Surf Viewer deployed.</li>
+          <li>Set the deployment prefix used to name the created resources.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./03SurfViewerCreateNewRGSelectRegionSetPrefix.png" alt="Create a new resource group, select a region, and set the deployment prefix">
+        <figcaption>Set the resource group, region, and deployment prefix for the managed application.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">4</div>
+      <div>
+        <span class="eyebrow">Configuration</span>
+        <h2>Provision a new Azure DICOM service</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Choose the option to Provision a new Azure DICOM service for this deployment.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./04SurfViewerCreateOrovisionNewAzureDicomService.png" alt="Provision a new Azure DICOM service during Surf Viewer deployment">
+        <figcaption>Azure DICOM service.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">5</div>
+      <div>
+        <span class="eyebrow">Configuration</span>
+        <h2>Set the provisioned notification email</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Choose the option to Provision a new Azure-managed email communication service.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./05SurfViewerCreatePrivisionAzure-namaged email.png" alt="Set the provisioned email address during Surf Viewer deployment">
+        <figcaption>Email communication service.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">6</div>
+      <div>
+        <span class="eyebrow">Review</span>
+        <h2>Accept terms and create the deployment</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Review the final configuration summary.</li>
+          <li>Accept the Marketplace terms.</li>
+          <li>Launch the managed application deployment.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./06SurfViewerAgreeTermsCreate.png" alt="Agree to terms and create Surf Viewer deployment">
+        <figcaption>Final review and terms acceptance before deployment.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">7</div>
+      <div>
+        <span class="eyebrow">Azure Resources</span>
+        <h2>Open the deployed resources</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>After deployment completes, select <strong>Go to resource</strong>.</li>
+          <li>Review the managed application, resource group, and function app created for Surf Viewer.</li>
+          <li>Capture the Function App URL you will use for first-time bootstrap.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./10SurfViewerFunctionApp.png" alt="Surf Viewer function app in Azure">
+        <figcaption>The function app hosts the Surf Viewer application entry point.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">8</div>
+      <div>
+        <span class="eyebrow">Bootstrap</span>
+        <h2>Run first-time administrator bootstrap</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Open the Function App URL. This will take you to the bootstrap page.</li>
+          <li>Download and extract the toolkits. Sign in as an Azure administrator and run the bootstrap PowerShell command.</li>
+          <li>Refresh the browser afterward.</li>
+        </ol>
+        <div class="callout">This is the handoff point from infrastructure deployment to application enablement. Your app URL is https://my-surfviewer-app.azurewebsites.net, and your admin tool is at https://my-surfviewer-app.azurewebsites.net/admin.</div>
+      </div>
+      <figure class="shot">
+        <img src="./11SurfViewerAdminPostDeployBootstrap.png" alt="Surf Viewer administrator bootstrap">
+        <figcaption>Administrator bootstrap appears automatically when setup is not yet complete.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">9</div>
+      <div>
+        <span class="eyebrow">Onboarding</span>
+        <h2>Onboard your organization</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Continue to Identity Onboarding.</li>
+          <li>Enter "Operator Email" and select "Generate Commands".</li>
+          <li>Run the generated commands for the operator for the appropriate roles.</li>
+          <li>Repeat the process for each operator.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./14SurfViewerAdminOnBoarding.png" alt="Surf Viewer administrator onboarding">
+        <figcaption>Organization identity onboarding.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">10</div>
+      <div>
+        <span class="eyebrow">Ingestion</span>
+        <h2>Bulk ingest imaging studies</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Open the Ingestion Setup page.</li>
+          <li>Enter "Operator Email" and select "Generate Commands".</li>
+          <li>Run the generated commands.</li>
+          <li><strong>Important note:</strong> due to a recent Azure CLI update, run "az login --tenant tenant_id --allow-no-subscriptions" instead of "az login --tenant tenant_id --use-device-code".</li>
+          <li>Important note: choose the source folder for the studies to be ingested.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./15SurfViewerAdminBulkIngestion.png" alt="Surf Viewer bulk ingestion">
+        <figcaption>Bulk ingestion brings your study data into the platform.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">11</div>
+      <div>
+        <span class="eyebrow">Viewer Access</span>
+        <h2>Open the viewer in the browser and sign in</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Open the Surf Viewer application URL in your browser.</li>
+          <li>Sign in as a viewer using the account you onboarded for the environment.</li>
+          <li>Confirm that the study list loads successfully after sign-in.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./16SurfViewerSigninStudyList.png" alt="Surf Viewer sign-in and study list in the browser">
+        <figcaption>Open Surf Viewer in the browser, sign in, and confirm the study list is available.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">12</div>
+      <div>
+        <span class="eyebrow">Viewer</span>
+        <h2>Open a study and start a workspace</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>From the study list, open the ingested study you want to review.</li>
+          <li>Work with the study in Surf Viewer.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./17SurfViewerStudySession.png" alt="Surf Viewer study workspace">
+        <figcaption>The basic viewer.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">13</div>
+      <div>
+        <span class="eyebrow">Workspace Sharing</span>
+        <h2>Open the sharing panel for internal and external access</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>From the active study session, open the sharing panel.</li>
+          <li>Input emails of your organization internal and approved external participants that we want to share with your workspace.</li>
+          <li>Select "Create Share".</li>
+          <li>"Enter Live Session" afterward.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./18SurfViewerSharingStudySession.png" alt="Surf Viewer sharing panel for internal and external users">
+        <figcaption>Open the sharing workflow to invite participants.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">14</div>
+      <div>
+        <span class="eyebrow">Sharing Invitation</span>
+        <h2>Invitation sent to participants</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Open the workspace sharing invitation email. (Check for junk or spam folders.)</li>
+          <li>Follow the link and instructions to join the shared workspace.</li>
+        </ol>
+        <div class="callout">This is the step that turns the deployed platform into an operational collaboration environment across institutional boundaries.</div>
+      </div>
+      <figure class="shot">
+        <img src="./19SurfViewerSharingStudySessionInvitation.png" alt="Surf Viewer workspace invitation">
+        <figcaption>Invite participants into the workspace.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">15</div>
+      <div>
+        <span class="eyebrow">Collaboration</span>
+        <h2>Realtime collaboration in the shared workspace</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Join the shared workspace as invited users.</li>
+          <li>Review the same study together and collaborate within the workspace.</li>
+          <li>One participant may request control of the viewer, select hanging protocols, create annotations and measurements, and manipulate the viewport image.</li>
+          <li>Changes are immediately visible to all participants so they can discuss the case in real time.</li>
+        </ol>
+        <div class="callout">At this point, your Azure deployment is fully operational as an enterprise-grade medical imaging collaboration platform.</div>
+      </div>
+      <figure class="shot">
+        <img src="./21SurfViewerSharingStudySessionWorkspace2.png" alt="Multiple collaborators in a Surf Viewer workspace">
+        <figcaption>Shared workspace collaboration after invitations are accepted.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+<footer>
+  SurfImaging.ai | Azure Quick Start for enterprise medical image collaboration
+</footer>
+</body>
+</html>

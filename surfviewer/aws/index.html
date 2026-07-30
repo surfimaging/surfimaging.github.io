@@ -53,6 +53,32 @@
       padding: 2rem;
       margin-bottom: 1.5rem;
     }
+    .highlight {
+      border: 1px solid #cfe0f7;
+      background: linear-gradient(180deg, #f6fbff 0%, #eef6ff 100%);
+    }
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+    }
+    .cta-row a {
+      display: inline-block;
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .cta-row .primary {
+      background: #0a57d1;
+      color: white;
+    }
+    .cta-row .secondary {
+      background: white;
+      color: #0a3d62;
+      border: 1px solid #d9e3ee;
+    }
     h2 {
       color: #0a3d62;
       margin-top: 0;
@@ -66,6 +92,24 @@
     }
     a {
       color: #0a57d1;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.95rem;
+    }
+    code {
+      background: #edf2f7;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
     }
     .meta {
       display: flex;
@@ -110,11 +154,20 @@
   <div class="header-subtitle">Deployment guidance and support links for AWS Marketplace customers</div>
 </header>
 <main>
-  <section class="card">
+  <section class="card highlight">
     <div class="meta">
-      <span><strong>Last updated:</strong> July 20, 2026</span>
+      <span><strong>Last updated:</strong> July 30, 2026</span>
       <span><strong>Applies to:</strong> Surf Viewer AWS materials</span>
     </div>
+    <h2>Start with the AWS Quick Start</h2>
+    <p>The fastest path to a working SurfViewer deployment on AWS is the guided Quick Start page. It walks through AWS Marketplace discovery, account setup, Quick Launch, stack deployment, onboarding, ingestion, and opening the viewer.</p>
+    <div class="cta-row">
+      <a class="primary" href="./QuickStart/index.html">Open AWS Quick Start</a>
+      <a class="secondary" href="mailto:innovation@surfimaging.ai">Contact Support</a>
+    </div>
+  </section>
+
+  <section class="card">
     <div class="notice">
       Use this page as the stable AWS documentation landing page from offer descriptions, launch materials, and future operator instructions.
     </div>
@@ -125,14 +178,30 @@
     <p>This page is reserved for current and future AWS deployment guidance for Surf Viewer. It provides a stable URL that can be referenced now and updated later as packaging, onboarding, and operational documentation evolve.</p>
   </section>
 
-  <section class="card">
-    <h2>Planned Topics</h2>
+  <section class="card" id="prerequisites">
+    <h2>Prerequisites</h2>
     <ul>
-      <li>AWS Marketplace launch and buyer onboarding steps</li>
-      <li>Environment prerequisites and required permissions</li>
-      <li>Operator toolkit setup and authentication</li>
-      <li>User and access management</li>
-      <li>Troubleshooting and support workflows</li>
+      <li>Use an AWS account that can subscribe in AWS Marketplace and create CloudFormation stacks in the target region, typically <code>us-east-1</code>.</li>
+      <li>Check your Lambda concurrency quota before deployment:</li>
+    </ul>
+    <pre><code>aws lambda get-account-settings --region us-east-1</code></pre>
+    <p>Example output showing the problem:</p>
+    <pre><code>{
+  "AccountLimit": {
+    "TotalCodeSize": 80530636800,
+    "CodeSizeUnzipped": 262144000,
+    "CodeSizeZipped": 52428800,
+    "ConcurrentExecutions": 10,
+    "UnreservedConcurrentExecutions": 10
+  },
+  "AccountUsage": {
+    "TotalCodeSize": 0,
+    "FunctionCount": 0
+  }
+}</code></pre>
+    <ul>
+      <li>If <code>"ConcurrentExecutions": 10</code>, or your current Lambda concurrency limit is less than <code>200</code>, open an AWS support case and request an increase to <code>200</code>.</li>
+      <li>If Amazon SES is still in sandbox mode, open an AWS support case and request production access. State that this is only to avoid receiver verification and that you will not use it for email broadcasting.</li>
     </ul>
   </section>
 

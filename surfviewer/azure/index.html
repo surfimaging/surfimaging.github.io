@@ -6,12 +6,21 @@
   <title>Surf Viewer on Azure | SurfImaging.ai</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/logo-small.svg">
   <style>
+    :root {
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --ink: #333333;
+      --muted: #4a5568;
+      --brand: #0a57d1;
+      --brand-dark: #0a3d62;
+      --line: #d9e3ee;
+    }
     body {
-      font-family: 'Segoe UI', sans-serif;
+      font-family: "Segoe UI", sans-serif;
       margin: 0;
       padding: 0;
-      background-color: #f4f7fa;
-      color: #333;
+      background-color: var(--bg);
+      color: var(--ink);
       line-height: 1.7;
       font-size: 1.08rem;
     }
@@ -47,14 +56,40 @@
       padding: 2.5rem 1.5rem 4rem;
     }
     .card {
-      background: white;
+      background: var(--card);
       border-radius: 14px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
       padding: 2rem;
       margin-bottom: 1.5rem;
     }
+    .highlight {
+      border: 1px solid #cfe0f7;
+      background: linear-gradient(180deg, #f6fbff 0%, #eef6ff 100%);
+    }
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+    }
+    .cta-row a {
+      display: inline-block;
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .cta-row .primary {
+      background: var(--brand);
+      color: white;
+    }
+    .cta-row .secondary {
+      background: white;
+      color: var(--brand-dark);
+      border: 1px solid var(--line);
+    }
     h2 {
-      color: #0a3d62;
+      color: var(--brand-dark);
       margin-top: 0;
       font-size: 1.8rem;
     }
@@ -70,18 +105,18 @@
       padding-left: 1.4rem;
     }
     a {
-      color: #0a57d1;
+      color: var(--brand);
     }
     .meta {
       display: flex;
       gap: 1.5rem;
       flex-wrap: wrap;
       font-size: 0.96rem;
-      color: #4a5568;
+      color: var(--muted);
       margin-bottom: 1rem;
     }
     .notice {
-      border-left: 4px solid #0a57d1;
+      border-left: 4px solid var(--brand);
       background: #eef5ff;
       padding: 1rem 1.1rem;
       border-radius: 8px;
@@ -120,13 +155,22 @@
   <div class="header-subtitle">Deployment guidance, prerequisites, and support links for Azure Marketplace customers</div>
 </header>
 <main>
-  <section class="card">
+  <section class="card highlight">
     <div class="meta">
-      <span><strong>Last updated:</strong> July 20, 2026</span>
+      <span><strong>Last updated:</strong> July 24, 2026</span>
       <span><strong>Applies to:</strong> Surf Viewer Azure offer</span>
     </div>
+    <h2>Start with the Azure Quick Start</h2>
+    <p>The quickest path to a working enterprise medical image collaboration platform is the guided Quick Start page. It walks through the full flow from Marketplace deployment and administrator bootstrap to study ingestion, workspace sharing, and multi-user collaboration.</p>
+    <div class="cta-row">
+      <a class="primary" href="./QuickStart/index.html">Open Azure Quick Start</a>
+      <a class="secondary" href="mailto:innovation@surfimaging.ai">Contact Support</a>
+    </div>
+  </section>
+
+  <section class="card">
     <div class="notice">
-      Use this page as the current landing page for Azure deployment instructions. It is intended to be linked from the Microsoft Marketplace offer description and can be expanded over time without changing the offer URL.
+      Use this page as the stable Azure documentation landing page. The Quick Start above is the best entry point for new customers and evaluation teams.
     </div>
   </section>
 
@@ -138,7 +182,7 @@
     </ul>
   </section>
 
-  <section class="card">
+  <section class="card" id="prerequisites">
     <h2>Prerequisites</h2>
     <ul>
       <li>Use a subscription that can deploy Azure Functions on the <code>Y1</code> Consumption plan in the target region.</li>
@@ -151,29 +195,25 @@
     <pre><code>az login
 az account set --subscription "&lt;your-subscription-name-or-id&gt;"
 
-$namespaces = @(
-  "Microsoft.Web",
-  "Microsoft.Storage",
-  "Microsoft.HealthcareApis",
-  "Microsoft.Communication",
-  "Microsoft.ManagedIdentity",
-  "Microsoft.KeyVault",
-  "Microsoft.EventGrid",
-  "Microsoft.Insights",
-  "Microsoft.OperationalInsights"
-)
-foreach ($ns in $namespaces) {
-  az provider register --namespace $ns | Out-Null
-}
-foreach ($ns in $namespaces) {
-  do {
-    $state = az provider show --namespace $ns --query registrationState -o tsv
-    Write-Host "$ns = $state"
-    if ($state -ne "Registered") {
-      Start-Sleep -Seconds 5
-    }
-  } while ($state -ne "Registered")
-}</code></pre>
+az provider register --namespace Microsoft.Web
+az provider register --namespace Microsoft.Storage
+az provider register --namespace Microsoft.HealthcareApis
+az provider register --namespace Microsoft.Communication
+az provider register --namespace Microsoft.ManagedIdentity
+az provider register --namespace Microsoft.KeyVault
+az provider register --namespace Microsoft.EventGrid
+az provider register --namespace Microsoft.Insights
+az provider register --namespace Microsoft.OperationalInsights
+
+az provider show --namespace Microsoft.Web --query registrationState -o tsv
+az provider show --namespace Microsoft.Storage --query registrationState -o tsv
+az provider show --namespace Microsoft.HealthcareApis --query registrationState -o tsv
+az provider show --namespace Microsoft.Communication --query registrationState -o tsv
+az provider show --namespace Microsoft.ManagedIdentity --query registrationState -o tsv
+az provider show --namespace Microsoft.KeyVault --query registrationState -o tsv
+az provider show --namespace Microsoft.EventGrid --query registrationState -o tsv
+az provider show --namespace Microsoft.Insights --query registrationState -o tsv
+az provider show --namespace Microsoft.OperationalInsights --query registrationState -o tsv</code></pre>
   </section>
 
   <section class="card">
@@ -191,22 +231,9 @@ foreach ($ns in $namespaces) {
     <p><a href="https://your-function-app-name.azurewebsites.net/">https://your-function-app-name.azurewebsites.net/</a></p>
     <p>If setup is incomplete, Surf Viewer will automatically take you to administrator bootstrap. After setup is complete, the same URL opens the viewer.</p>
   </section>
-
-  <section class="card">
-    <h2>Documentation Roadmap</h2>
-    <p>This page is a stable documentation entry point. Additional sections can be added here later, such as:</p>
-    <ul>
-      <li>step-by-step deployment walkthroughs</li>
-      <li>tenant and Entra onboarding instructions</li>
-      <li>post-deployment admin setup</li>
-      <li>troubleshooting common Marketplace deployment failures</li>
-      <li>upgrade and maintenance guidance</li>
-    </ul>
-  </section>
 </main>
 <footer>
   SurfImaging.ai | Azure deployment guidance for Surf Viewer
 </footer>
 </body>
 </html>
-

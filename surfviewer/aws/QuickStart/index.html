@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS Quick Start | SurfViewer</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo-small.svg">
+  <style>
+    :root {
+      --bg: #eef4f8;
+      --panel: #ffffff;
+      --ink: #213547;
+      --muted: #53657a;
+      --brand: #0b5cab;
+      --brand-dark: #0d2745;
+      --accent: #19a974;
+      --line: #d8e2ec;
+      --shadow: 0 18px 38px rgba(13, 39, 69, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(25, 169, 116, 0.14), transparent 24%),
+        linear-gradient(180deg, #f7fbfe 0%, var(--bg) 100%);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    a { color: var(--brand); }
+    header {
+      background: linear-gradient(135deg, #0d2745, #0b5cab 60%, #2f80d1);
+      color: #fff;
+      padding: 3rem 1.5rem 2.5rem;
+    }
+    .hero { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand-row img { width: 78px; height: auto; }
+    h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      line-height: 1.15;
+    }
+    .hero p {
+      max-width: 860px;
+      margin: 1rem 0 0;
+      font-size: 1.12rem;
+      opacity: 0.96;
+    }
+    .hero-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-top: 1.4rem;
+    }
+    .hero-links a {
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .hero-links .primary {
+      background: #fff;
+      color: var(--brand-dark);
+    }
+    .hero-links .secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+    .summary, .step, .checklist {
+      background: var(--panel);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+    .summary-grid, .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .summary-item, .checklist-item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem 1.05rem;
+      background: linear-gradient(180deg, #ffffff, #f8fbfd);
+    }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 0.6rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.9rem;
+      color: var(--brand-dark);
+    }
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.35rem;
+      color: var(--brand-dark);
+    }
+    p, li { font-size: 1.03rem; }
+    ul, ol {
+      margin: 0.7rem 0 0;
+      padding-left: 1.35rem;
+    }
+    .meta {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.75rem;
+    }
+    .step-header {
+      display: flex;
+      gap: 1rem;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .step-number {
+      min-width: 3rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--brand);
+      line-height: 1;
+    }
+    .step-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.58fr) minmax(560px, 1.42fr);
+      gap: 1.4rem;
+      align-items: start;
+    }
+    .shot {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .shot figcaption {
+      padding: 0.9rem 1rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+      border-top: 1px solid var(--line);
+      background: #fbfdff;
+    }
+    .callout {
+      border-left: 4px solid var(--brand);
+      background: #eff6ff;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+    footer {
+      padding: 1.75rem 1.5rem 2.4rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    @media (max-width: 860px) {
+      h1 { font-size: 2rem; }
+      .step-grid { grid-template-columns: 1fr; }
+      .summary, .step, .checklist { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div class="brand-row">
+      <img src="../../../assets/logo.svg" alt="SurfImaging.ai logo">
+      <h1>AWS SurfViewer Quick Start</h1>
+    </div>
+    <p>Follow this quick start guide to subscribe to SurfViewer from AWS Marketplace, complete Quick Launch, and continue with administrator onboarding and ingestion.</p>
+    <div class="hero-links">
+      <a class="primary" href="../index.html">Back to AWS Landing Page</a>
+      <a class="secondary" href="mailto:innovation@surfimaging.ai">Contact SurfImaging Support</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="checklist">
+    <h2>Prerequisites</h2>
+    <div class="checklist-grid">
+      <div class="checklist-item">Use an AWS account with permission to subscribe in AWS Marketplace. If you do not already have an AWS account, you can start with an <a href="https://aws.amazon.com/free/" target="_blank" rel="noopener noreferrer">AWS Free Tier account</a>.</div>
+      <div class="checklist-item">Make sure you can subscribe in AWS Marketplace and create CloudFormation stacks in the target region, typically <strong>us-east-1</strong>.</div>
+      <div class="checklist-item">For a broader overview of AWS prerequisites and launch guidance, see the <a href="../index.html#prerequisites">AWS landing page prerequisites</a>.</div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">1</div>
+      <div>
+        <span class="eyebrow">Marketplace</span>
+        <h2>Find SurfViewer in AWS Marketplace</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Open AWS Marketplace and locate the SurfViewer offer.</li>
+          <li>Review the product page to confirm you are working with the correct listing.</li>
+          <li>Open the offer to continue into purchase options.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./01SurfViewerAWSMarketplace.png" alt="SurfViewer listing in AWS Marketplace">
+        <figcaption>SurfViewer listed in AWS Marketplace.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">2</div>
+      <div>
+        <span class="eyebrow">Marketplace</span>
+        <h2>Review the purchase options</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Open the purchase options for the SurfViewer offer.</li>
+          <li>Review the AWS Marketplace message that the product subscription is free of charge, has no end date, and can be canceled at any time.</li>
+          <li>Note that separate AWS infrastructure costs may still apply to the resources deployed in your account.</li>
+          <li>Subscribe.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./02SurfViewerAWSViewPurchaseOptions.png" alt="SurfViewer purchase options in AWS Marketplace">
+        <figcaption>Review the SurfViewer purchase options and note that AWS infrastructure charges may still apply.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">3</div>
+      <div>
+        <span class="eyebrow">Marketplace</span>
+        <h2>Open SurfViewer from Manage subscriptions</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Open <strong>Manage subscriptions</strong> in AWS Marketplace.</li>
+          <li>Find the active SurfViewer subscription in the list.</li>
+          <li>Select <strong>Set up product</strong> to continue into the buyer setup flow.</li>
+        </ol>
+        <div class="callout">This page confirms that SurfViewer is already an active subscription and is ready for buyer-side setup.</div>
+      </div>
+      <figure class="shot">
+        <img src="./03SurfViewerMarketplaceSubscription.png" alt="SurfViewer subscription confirmation in AWS Marketplace">
+        <figcaption>Manage subscriptions shows SurfViewer as an active subscription with the next action to set up the product.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">4</div>
+      <div>
+        <span class="eyebrow">Setup</span>
+        <h2>Open the vendor account setup from the purchase page</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>After opening the active SurfViewer subscription, continue to the purchase page.</li>
+          <li>Review the message that your AWS Marketplace subscription is already accepted.</li>
+          <li>Select <strong>Set up your account</strong> to continue with the vendor-side account setup.</li>
+        </ol>
+        <div class="callout">This step connects your AWS Marketplace subscription to the SurfViewer account setup flow before you return to AWS Marketplace to launch the deployment template.</div>
+      </div>
+      <figure class="shot">
+        <img src="./04SurfViewerMarketplaceSetupAccount.png" alt="AWS Marketplace Configure and launch page for SurfViewer">
+        <figcaption>The purchase page confirms the accepted subscription and sends you to vendor account setup.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">5</div>
+      <div>
+        <span class="eyebrow">Template</span>
+        <h2>Use AWS Marketplace Quick Launch to open the CloudFormation template</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>On the Configure and launch page, review the required permissions and complete the vendor sign-in step if prompted.</li>
+          <li>Under Step 3, select <strong>Launch template</strong>.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./05SurfViewerMarketplaceLaunchTemplate.png" alt="AWS Marketplace Launch template action for SurfViewer">
+        <figcaption>Configure and launch uses AWS Marketplace Quick Launch to open the reviewed CloudFormation template.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">6</div>
+      <div>
+        <span class="eyebrow">Quick Launch</span>
+        <h2>Create the SurfViewer stack</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Review the stack parameters provided by SurfViewer.</li>
+          <li>Choose and fill in the naming prefix, datastore choice, admin email, viewer emails, and any optional viewer-hosting settings needed for your account.</li>
+          <li>You may choose an existing Healthimaging datastore if available to reduce a fixed monthly cost.</li>
+          <li>Confirm capabilities and create the stack.</li>
+          <li>Watch the stack until it reaches <strong>CREATE_COMPLETE</strong>.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./06SurfViewerQuickCreateStack.png" alt="AWS CloudFormation Quick Create Stack page for SurfViewer">
+        <figcaption>Quick Create launches the buyer stack using the SurfViewer Marketplace template.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">7</div>
+      <div>
+        <span class="eyebrow">Deployment</span>
+        <h2>Open the completed stack and capture the entry URLs</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Open the completed CloudFormation stack.</li>
+          <li>Review the outputs for the viewer URL, admin URL, API URL, and any generated supporting resources.</li>
+          <li>The viewer URL is the AdminBaseURL/viewer, admin URL is AdminBaseURL/admin.</li>
+          <li>Open the viewer URL for users and the admin URL for setup.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="./07SurfViewerStack.png" alt="Deployed SurfViewer CloudFormation stack in AWS">
+        <figcaption>The completed stack is the handoff point from infrastructure deployment to SurfViewer application setup.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">8</div>
+      <div>
+        <span class="eyebrow">Admin</span>
+        <h2>Continue with onboarding</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>If you already input bootstrap admin and viewer emails, proceed to the next step.</li>
+          <li>Open the admin page from the deployed environment.</li>
+          <li>Use the generated commands and operational steps to prepare your tenant for viewer users, administrators, and sharing roles.</li>
+        </ol>
+        <div class="callout">The admin guide is where you transition from infrastructure into tenant setup and operator enablement.</div>
+      </div>
+      <figure class="shot">
+        <img src="./08SurfViewerAdminGuideOnboarding.png" alt="SurfViewer AWS admin guide and onboarding">
+        <figcaption>Use onboarding to prepare operator access and role setup for the tenant.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">9</div>
+      <div>
+        <span class="eyebrow">Ingestion</span>
+        <h2>Finish ingestion setup</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>Open the ingestion section from the admin guide.</li>
+          <li>Enter the operator email address and generate the commands for your AWS account and target stack.</li>
+          <li>Run the first two PowerShell commands as the AWS account administrator. These create the IAM Identity Center user if needed and assign the bulk-ingest permission set for this stack.</li>
+          <li>Then have the operator run the AWS SSO sign-in commands followed by the upload command to complete ingestion setup and import studies.</li>
+        </ol>
+        <div class="callout">Once onboarding and ingestion setup are complete, you are ready to ingest studies and open the viewer with real data.</div>
+      </div>
+      <figure class="shot">
+        <img src="./09SurfViewerAdminGuideIngestionSetup.png" alt="SurfViewer AWS admin guide and ingestion setup">
+        <figcaption>The ingestion guide walks through operator setup and study import preparation.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-header">
+      <div class="step-number">10</div>
+      <div>
+        <span class="eyebrow">Viewer</span>
+        <h2>Open SurfViewer, sign in, and confirm the study list</h2>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div>
+        <ol>
+          <li>After onboarding and ingestion setup are complete, open the viewer URL from the completed stack outputs in your browser.</li>
+          <li>Sign in with one of the viewer accounts configured for the deployment.</li>
+          <li>Confirm that the study list loads successfully in SurfViewer.</li>
+        </ol>
+        <div class="callout">SurfViewer extends the OHIF viewer workflow, making it easier for imaging teams to follow a familiar, clinically proven viewing experience.</div>
+      </div>
+      <figure class="shot">
+        <img src="./10OpenSurfViewerSigninStudyListOhif.png" alt="SurfViewer sign-in and study list based on an OHIF workflow">
+        <figcaption>Open SurfViewer in the browser, sign in, and confirm the familiar OHIF-based Viewing experience.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>
