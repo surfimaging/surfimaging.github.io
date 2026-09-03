@@ -69,6 +69,39 @@
       font-size: 1.1rem;
       margin-bottom: 0.7rem;
     }
+    .surfconnect-card {
+      background: #ffffff;
+      border: 1px solid #d9e6f2;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .surfconnect-media {
+      background: #09131f;
+      line-height: 0;
+    }
+    .surfconnect-media video {
+      width: 100%;
+      max-height: 620px;
+      display: block;
+      object-fit: contain;
+    }
+    .surfconnect-content {
+      padding: 2rem;
+    }
+    .surfconnect-content h2 {
+      margin-top: 0;
+    }
+    .surfconnect-content p {
+      font-size: 1.24rem;
+      line-height: 1.65;
+      margin: 0.9rem 0;
+    }
+    .surfconnect-highlight {
+      color: #0a3d62;
+      font-weight: 700;
+    }
     .quickstart-links {
       display: flex;
       gap: 1rem;
@@ -480,6 +513,7 @@
   <div class="navbar-logo">SurfImaging.ai</div>
   <ul class="navbar-links">
     <li><a href="#why">Why SurfImaging</a></li>
+    <li><a href="#surfconnect">SurfConnect</a></li>
     <li><a href="#team-legacy">Team</a></li>
     <li class="dropdown">
       <button class="dropdown-toggle" onclick="toggleDropdown(event)" style="background: none; border: none; padding: 0; font-size: 1.05rem;">Conferences ▼</button>
@@ -493,6 +527,38 @@
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
+
+<section id="surfconnect">
+  <div class="surfconnect-card">
+    <div class="surfconnect-media">
+      <video controls autoplay muted loop playsinline poster="assets/screens/head-and-neck-basic-view.jpg">
+        <source src="assets/videos/surfconnect-final.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <div class="surfconnect-content">
+      <h2>SurfConnect: Patient-Powered Medical Imaging Sharing</h2>
+      <p>
+        People can upload their medical imaging data, or ask their imaging provider to send it directly to SurfConnect, then securely share it with physicians, family members, or others they choose.
+      </p>
+      <p class="surfconnect-highlight">
+        SurfConnect gives invited collaborators access to a shared, full-fidelity medical imaging workspace powered by SurfImaging's patent-pending holistic sharing technology.
+      </p>
+      <p>
+        No need to wait for the industry to solve the interoperability problem that has challenged healthcare for decades.
+      </p>
+      <p>
+        Patients gain more opportunities for expert input, while physicians and caregivers can collaborate around the same imaging study to support better-informed care.
+      </p>
+      <p class="surfconnect-highlight">
+        This is SurfImaging's answer: empower the patient to make the connection.
+      </p>
+      <div class="quickstart-links">
+        <a class="primary" href="https://connect.surfimaging.ai/">Open SurfConnect</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="why">
   <div class="announcement">
