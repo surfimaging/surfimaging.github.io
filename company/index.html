@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surfimaging.ai</title>
+  <link rel="canonical" href="https://surfimaging.ai/company/">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-small.svg">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7fa;
+      color: #333;
+      font-size: 1.1rem;       /* ↑ from default (~16px → ~18px) */
+      line-height: 1.7;        /* adds breathing room */
+    }
+    header {
+      background-color: #0033ff;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    section {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h1 {
+      font-size: 2.8rem;       /* emphasize brand headline */
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      color: #0a3d62;
+      font-size: 2rem;         /* stronger section headers */
+      margin-top: 2rem;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+    }
+
+    p {
+      font-size: 1.5rem;
+      line-height: 1.6;
+    }
+    .announcement {
+      background: linear-gradient(180deg, #f6fbff 0%, #eef6ff 100%);
+      border: 1px solid #cfe0f7;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .announcement h2 {
+      margin-top: 0;
+    }
+    .announcement p {
+      font-size: 1.18rem;
+      line-height: 1.65;
+      margin: 0.85rem 0;
+    }
+    .announcement ul {
+      padding-left: 1.5rem;
+      margin: 1rem 0;
+    }
+    .announcement li {
+      font-size: 1.1rem;
+      margin-bottom: 0.7rem;
+    }
+    .surfconnect-card {
+      background: #ffffff;
+      border: 1px solid #d9e6f2;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .surfconnect-media {
+      background: #09131f;
+      line-height: 0;
+    }
+    .surfconnect-media video {
+      width: 100%;
+      max-height: 620px;
+      display: block;
+      object-fit: contain;
+    }
+    .surfconnect-content {
+      padding: 2rem;
+    }
+    .surfconnect-content h2 {
+      margin-top: 0;
+    }
+    .surfconnect-content p {
+      font-size: 1.24rem;
+      line-height: 1.65;
+      margin: 0.9rem 0;
+    }
+    .surfconnect-highlight {
+      color: #0a3d62;
+      font-weight: 700;
+    }
+    .quickstart-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .quickstart-links a {
+      display: inline-block;
+      text-decoration: none;
+      padding: 0.85rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .quickstart-links .primary {
+      background: #0a57d1;
+      color: white;
+    }
+    .quickstart-links .secondary {
+      background: white;
+      color: #0a3d62;
+      border: 1px solid #d9e3ee;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-box {
+      background-color: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    footer {
+      background-color: #0033ff;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 1rem;
+    }
+    .contact {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* Full-width layout for Product Features */
+    #product-features .features {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    #product-features .feature-box {
+      max-width: 1000px; /* matches your page width */
+      margin: auto;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+
+    #product-features .feature-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    #product-features .feature-box h3,
+    #product-features .feature-box p {
+      padding: 1.5rem 2rem;
+    }
+
+    /* Modern Nav Bar Styles */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      padding: 1rem 2rem;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar a {
+      font-size: 1.05rem;
+    }
+
+    .navbar-logo {
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .navbar-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-links a:hover {
+      color: #00d8ff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .hero-header {
+      position: relative;
+      width: 100vw;
+      height: 200px;
+      overflow: hidden;
+      color: white;
+      text-align: center;
+      background-color: black; /* fallback */
+    }
+
+    .background-slideshow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .background-slideshow img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      animation: crossfade 75s infinite ease-in-out; /* 5 images × 15s each */
+    }
+
+    /* staggered start for each image */
+    .background-slideshow img:nth-child(1) { animation-delay: 0s; }
+    .background-slideshow img:nth-child(2) { animation-delay: 15s; }
+    .background-slideshow img:nth-child(3) { animation-delay: 30s; }
+    .background-slideshow img:nth-child(4) { animation-delay: 45s; }
+    .background-slideshow img:nth-child(5) { animation-delay: 60s; }
+
+    @keyframes crossfade {
+      0%   { opacity: 0; }
+      5%   { opacity: 1; }   /* fade in */
+      20%  { opacity: 1; }   /* hold */
+      25%  { opacity: 0; }   /* fade out overlaps next */
+      100% { opacity: 0; }
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    
+    .header-content img {
+      margin-bottom: -0.5rem;
+    }
+    
+    .header-content h1 {
+      margin: 0;
+      font-size: 2.4rem;
+    }
+    
+    .header-content p {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    /* Responsive Navbar for Mobile */
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column; /* Stack logo and links vertically */
+        padding: 1rem;
+        align-items: flex-start; /* Align to left for better touch access */
+      }
+
+      .navbar-links {
+        display: grid;                /* switch to grid layout */
+        grid-template-columns: 1fr 1fr 1fr; /* 2 columns */
+        gap: 0.0rem 0.0rem;          /* row and column gap */
+        width: 100%;
+        margin-top: 1rem;
+      }
+
+      .navbar-links li {
+        width: 100%; /* Make each link full-width for easy tapping */
+      }
+      .navbar-links a {
+        display: block; /* Block for full tap area */
+        padding: 0.5rem 0; /* Add padding for touch targets */
+      }
+      body {
+        font-size: 1rem;
+      }
+      h1 { font-size: 2.2rem; }      
+    }
+
+    @media (min-width: 1400px) {
+      body {
+        font-size: 1.2rem;
+      }
+    }
+
+    .showcase {
+      margin-top: 3rem;
+    }
+
+    .showcase h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .showcase p {
+      max-width: 800px;
+      margin-bottom: 1.5rem;
+    }
+
+    .video-container {
+      text-align: center;
+    }
+
+    .video-container video {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Dropdown Menu Styles */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-toggle {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dropdown-toggle:hover {
+      color: #00d8ff;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #2c5364;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      z-index: 1;
+      border-radius: 4px;
+      top: 100%;
+      left: 0;
+      margin-top: 0.5rem;
+    }
+
+    .dropdown-content a {
+      color: #fff;
+      padding: 0.75rem 1rem;
+      text-decoration: none;
+      display: block;
+      transition: background-color 0.3s ease;
+    }
+
+    .dropdown-content a:first-child {
+      border-radius: 4px 4px 0 0;
+    }
+
+    .dropdown-content a:last-child {
+      border-radius: 0 0 4px 4px;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #00d8ff;
+      color: #2c5364;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Modal/Lightbox Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.9);
+      animation: fadeIn 0.3s ease;
+    }
+
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      position: relative;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+
+      max-width: 95vw;
+      max-height: 95vh;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content img {
+      max-width: 95vw;
+      max-height: 95vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 25px;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      cursor: pointer;
+      background-color: rgba(0,0,0,0.7);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .modal-close:hover {
+      background-color: rgba(0,0,0,0.9);
+    }
+
+    .gallery-image {
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gallery-image:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+  </style>
+</head>
+<body>
+
+<header class="hero-header">
+  <div class="background-slideshow">
+    <img src="../assets/header-surfview-aorta.jpg" alt="">
+    <img src="../assets/header-surfview-kidney.jpg" alt="">
+    <img src="../assets/header-surfview-liver.jpg" alt="">
+    <img src="../assets/header-surfview-pancreas.jpg" alt="">
+    <img src="../assets/header-surfview-spleen.jpg" alt="">
+  </div>
+  <div class="header-content">
+    <img src="../assets/logo.svg" alt="SurfImaging.ai Logo" width="100">
+    <h1>SurfImaging.ai</h1>
+    <p>AI-Powered Medical Imaging. Cloud-Driven Performance.</p>
+  </div>
+</header>
+
+<!-- Modern Navigation Bar -->
+<nav class="navbar">
+  <div class="navbar-logo"><a href="../" style="color: inherit; text-decoration: none;">SurfImaging.ai</a></div>
+  <ul class="navbar-links">
+    <li><a href="https://lite.surfimaging.ai/">SurfLite</a></li>
+    <li><a href="#why">Why SurfImaging</a></li>
+    <li><a href="#surfconnect">SurfConnect</a></li>
+    <li><a href="#team-legacy">Team</a></li>
+    <li class="dropdown">
+      <button class="dropdown-toggle" onclick="toggleDropdown(event)" style="background: none; border: none; padding: 0; font-size: 1.05rem;">Conferences ▼</button>
+      <div class="dropdown-content" id="confDropdown" style="display: none;">
+        <a href="#whx-dubai-2026" onclick="closeDropdown()">WHX Dubai 2026</a>
+        <a href="#rsna2025" onclick="closeDropdown()">RSNA 2025</a>
+      </div>
+    </li>
+    <li><a href="#product-features">Product</a></li>
+    <li><a href="#collaborative-radiology">Collaborative Radiology</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="surfconnect">
+  <div class="surfconnect-card">
+    <div class="surfconnect-media">
+      <video controls autoplay muted loop playsinline poster="../assets/screens/head-and-neck-basic-view.jpg">
+        <source src="../assets/videos/surfconnect-final.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <div class="surfconnect-content">
+      <h2>SurfConnect: Patient-Powered Medical Imaging Sharing</h2>
+      <p>
+        People can upload their medical imaging data, or ask their imaging provider to send it directly to SurfConnect, then securely share it with physicians, family members, or others they choose.
+      </p>
+      <p class="surfconnect-highlight">
+        SurfConnect gives invited collaborators access to a shared, full-fidelity medical imaging workspace powered by SurfImaging's patent-pending holistic sharing technology.
+      </p>
+      <p>
+        No need to wait for the industry to solve the interoperability problem that has challenged healthcare for decades.
+      </p>
+      <p>
+        Patients gain more opportunities for expert input, while physicians and caregivers can collaborate around the same imaging study to support better-informed care.
+      </p>
+      <p class="surfconnect-highlight">
+        This is SurfImaging's answer: empower the patient to make the connection.
+      </p>
+      <div class="quickstart-links">
+        <a class="primary" href="https://connect.surfimaging.ai/">Open SurfConnect</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="announcement">
+    <h2>SurfViewer on AWS and Azure Marketplace</h2>
+    <p><strong>SurfViewer is now available on AWS and Azure Marketplace.</strong></p>
+    <p><strong>Built on top of OHIF Viewer, SurfViewer transforms a diagnostic viewer into an enterprise-grade medical imaging collaboration platform.</strong></p>
+    <p><strong>Key capabilities include:</strong></p>
+    <ul>
+      <li><strong>Enterprise authentication, Role-Based and Attribute-Based Access Control (RBAC/ABAC)</strong></li>
+      <li><strong>Comprehensive audit logging for secure data access</strong></li>
+      <li><strong>Holistic image sharing: securely share not only DICOM studies, but also entire reading sessions and collaborative workspaces</strong></li>
+      <li><strong>Resume your work from any device</strong></li>
+      <li><strong>Real-time collaboration while preserving annotations, measurements, layouts, and workflow state</strong></li>
+      <li><strong>Customer-controlled deployment within your own AWS or Azure subscription</strong></li>
+    </ul>
+    <p><strong>SurfViewer moves beyond image sharing to secure workspace sharing, enabling radiologists and clinicians to collaborate as naturally as they do in modern online meetings, without compromising security, privacy, or image quality.</strong></p>
+    <p><strong>SurfViewer is buyer-hosted and subscription-free. For light to moderate workloads, the serverless architecture is designed to keep cloud infrastructure costs very low.</strong></p>
+    <p><strong>SurfViewer is currently intended for research, education, software evaluation, and investigation. It is not intended for clinical diagnosis or medical decision-making.</strong></p>
+    <p><strong>If you're a radiologist, clinician, researcher, healthcare IT professional, or developer interested in medical imaging collaboration, we'd love for you to give SurfViewer a try and share your feedback.</strong></p>
+    <p><strong>Your ideas will help shape the next generation of collaborative medical imaging.</strong></p>
+    <div class="quickstart-links">
+      <a class="primary" href="../surfviewer/aws/QuickStart/index.html">Open AWS Quick Start</a>
+      <a class="secondary" href="../surfviewer/azure/QuickStart/index.html">Open Azure Quick Start</a>
+    </div>
+  </div>
+  <h2>Why SurfImaging?</h2>
+  <p>SurfImaging reduces radiologists’ workload by integrating AI directly into medical imaging workflows. Our cloud-native platform ensures high-performance imaging across compute, storage, and AI services—accessible from any device, anywhere.</p>
+
+  <p>As medical institutions expand remote diagnostics and multi-site collaboration, they increasingly rely on cloud platforms that offer not just scalability, but a deep understanding of clinical realities. Surfimaging.ai enables seamless imaging performance across diverse infrastructures—while helping identify cloud partners who prioritize compliance, continuity, and patient-centered innovation. Through this trusted collaboration, we accelerate deployment, strengthen operational resilience, and foster long-term partnerships that benefit both care delivery and cloud ecosystems.</p>
+</section>
+  
+<section id="team-legacy">
+  <h2>Our Proven Team, Pioneering Again</h2>
+  <p>
+    The founding team at SurfImaging.ai previously developed core imaging technology at Surpassing Technologies Inc., acquired by Microsoft in 2008. That milestone reflects a proven track record in technical innovation and product excellence. Today, the same team applies decades of expertise in imaging, cloud architecture, and AI innovation to advance SurfImaging.ai—delivering resilient, scalable solutions for modern healthcare.
+  </p>
+</section>
+  
+<section id="whx-dubai-2026">
+  <h2>WHX Dubai 2026</h2>
+  <p>
+    <strong>WHX Dubai 2026</strong> — standing at the frontier of this industry, supporting radiologists and ultimately improving patient care.
+  </p>
+ 
+  <!-- 7-Image Gallery Grid -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+    <div style="background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+      <img src="../assets/whx-dubai/00.jpg" class="gallery-image" onclick="openModal('../assets/whx-dubai/00.jpg')" style="width: 100%; height: 200px; object-fit: cover;">
+    </div>
+
+    <div style="background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+      <img src="../assets/whx-dubai/01.jpg" class="gallery-image" onclick="openModal('../assets/whx-dubai/01.jpg')" style="width: 100%; height: 200px; object-fit: cover;">
+    </div>
+
+    <div style="background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+      <img src="../assets/whx-dubai/02.jpg" class="gallery-image" onclick="openModal('../assets/whx-dubai/02.jpg')" style="width: 100%; height: 200px; object-fit: cover;">
+    </div>
+
+    <div style="background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+      <img src="../assets/whx-dubai/03.jpg" class="gallery-image" onclick="openModal('../assets/whx-dubai/03.jpg')" style="width: 100%; height: 200px; object-fit: cover;">
+    </div>
+
+    <div style="background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+      <img src="../assets/whx-dubai/04.jpg" class="gallery-image" onclick="openModal('../assets/whx-dubai/04.jpg')" style="width: 100%; height: 200px; object-fit: cover;">
+    </div>
+
+    <div style="background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+      <img src="../assets/whx-dubai/05.jpg" class="gallery-image" onclick="openModal('../assets/whx-dubai/05.jpg')" style="width: 100%; height: 200px; object-fit: cover;">
+    </div>
+
+    <div style="background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+      <img src="../assets/whx-dubai/06.jpg" class="gallery-image" onclick="openModal('../assets/whx-dubai/06.jpg')" style="width: 100%; height: 200px; object-fit: cover;">
+    </div>
+
+    <div style="background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+      <img src="../assets/whx-dubai/07.jpg" class="gallery-image" onclick="openModal('../assets/whx-dubai/07.jpg')" style="width: 100%; height: 200px; object-fit: cover;">
+    </div>
+  </div>
+</section>
+
+<!-- Image Modal -->
+<div id="imageModal" class="modal" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation();">
+    <span class="modal-close" onclick="closeModal()">&times;</span>
+    <img id="modalImage" src="" alt="Full size image">
+  </div>
+</div>
+
+<section id="rsna2025" style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #ddd;">
+  <h2>RSNA 2025</h2>
+  <p>
+    SurfImaging was proud to exhibit at <strong>RSNA 2025</strong> at <strong>Booth #8003</strong> in the <strong>North Hall</strong>, showcasing our latest innovations in AI-powered medical imaging.
+  </p>
+  <details style="margin-top: 2rem; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    <summary style="background-color: #f4f7fa; padding: 1rem; font-weight: bold; cursor: pointer; color: #0a3d62;">
+      View RSNA 2025 Poster: Cloud-Native Medical Imaging
+    </summary>
+    <div style="padding: 1rem; text-align: center;">
+      <img src="../assets/Cloud-Native Medical Imaging.png" alt="RSNA 2025 Poster: Cloud-Native Medical Imaging" style="width: 100%; height: auto; border-radius: 8px;">
+      <p style="font-style: italic; color: #666; margin-top: 0.5rem;">
+        Expand to view full poster details.
+      </p>
+    </div>
+  </details>
+</section>
+  
+<section>
+  <h2>Core Technologies</h2>
+  <div class="features">
+    <div class="feature-box">
+      <h3>🌩️ Cloud-Native Architecture</h3>
+      <p>
+        Fully web-accessible and vendor-neutral. Compatible with Azure, AWS, and Google Cloud for seamless, scalable deployment.
+      </p>
+    </div>
+    <div class="feature-box">
+      <h3>🧠 Integrated AI</h3>
+      <p>
+        Automated organ segmentation, abnormality detection, and disease classification built directly into the imaging workflow.
+      </p>
+    </div>
+    <div class="feature-box">
+      <h3>🩺 Specialized Clinical Workflows</h3>
+      <p>
+        Supports radiology protocols and advanced workflows in cardiology, neurology, oncology, and other specialties.
+      </p>
+    </div>
+    <div class="feature-box">
+      <h3>💻 Zero-Client Accessibility</h3>
+      <p>
+        Work securely from any device, anywhere. All computations and data remain in the cloud—no local downloads or data storage required.
+      </p>
+    </div>
+    <div class="feature-box">
+      <h3>📊 Intelligent Reporting</h3>
+      <p>
+        Multi-modal large language models (vLLMs) enable structured reporting and clinical decision support.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="product-features">
+  <h2>Product Features</h2>
+  <p>
+    SurfImaging.ai delivers, from the cloud, advanced visualization and AI-driven insights across the entire radiology workflow. Explore some of our core imaging capabilities below:
+  </p>
+  <p>
+    Our cloud-native architecture ensures that patient data always remains securely on the server or within the trusted cloud environment—no downloads or local copies are ever required. This zero-client design guarantees data privacy, compliance, and performance. With our patent-pending streaming and automation technology, users can access comprehensive imaging tools and AI-assisted analysis in <strong>sub-second response time</strong>—all with a single click on a secure URL.
+  </p>
+
+  <div class="features">
+    <div class="feature-box">
+      <img src="../assets/screens/head-and-neck-basic-view.jpg" alt="Head and Neck Basic View" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+      <h3>Basic Radiology View</h3>
+      <p>
+        Provides a complete anatomical overview with intuitive image manipulation, annotation, and measurement tools to support clinical evaluation and planning.
+      </p>
+    </div>
+
+    <div class="feature-box">
+      <img src="../assets/screens/total-segmentation-mpr-view.jpg" alt="Total Segmentation MPR View" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+      <h3>Fully Automated Whole-Body Segmentation</h3>
+      <p>SurfImaging develops its own AI models while leveraging open-source frameworks from NVIDIA (MONAI) and Universitätsspital Basel (TotalSegmentator) to deliver advanced AI features that support clinical workflows.</p>
+    </div>
+
+    <div class="feature-box">
+      <img src="../assets/screens/aorta-and-left-iliac.jpg" alt="Aorta and Left Iliac" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+      <h3>Fully Automated Aorta and Iliac Analysis</h3>
+      <p>
+        High-resolution vascular visualization with automated detection of vessel lumen paths and diameters at sub-voxel precision, supporting pre-surgical planning and comprehensive vascular assessment.
+      </p>
+    </div>
+
+    <div class="feature-box">
+      <img src="../assets/screens/carotid-artery-and-jugular-vein.jpg" alt="Carotid Artery and Jugular Vein" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+      <h3>Fully Automated Carotid Artery and Jugular Vein Analysis</h3>
+      <p>
+        Dual-structure visualization automatically distinguishes arterial and venous anatomy, enabling precise vascular assessment and planning for head-and-neck applications.
+      </p>
+    </div>
+
+    <div class="feature-box">
+      <img src="../assets/screens/coronary-r-pda.jpg" alt="Coronary R-PDA" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+      <h3>Fully Automated Coronary Analysis</h3>
+      <p>
+        High-resolution coronary reconstruction with sub-voxel precision, including the right posterior descending artery (R-PDA), supporting comprehensive cardiac assessment and interventional planning.
+      </p>
+    </div>
+
+    <div class="feature-box">
+      <img src="../assets/screens/lung-nodules.jpg" alt="Lung Nodules" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+      <h3>Fully Automated Lung Nodule Detection</h3>
+      <p>
+        AI-assisted detection and 3D localization of lung nodules with volumetric measurement, supporting early detection and cancer screening workflows.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="collaborative-radiology">
+  <h2>Collaborative Radiology — Real-Time Imaging, Together, Anywhere</h2>
+  <p>
+    Experience the next evolution of radiology collaboration. Our cloud-based viewer lets radiologists, clinicians, and patients explore the same medical images live and in sync — seamlessly across PCs, tablets, and phones.
+  </p>
+  <p>
+    No screen sharing. No lag. No setup. Every participant can interact directly — pan, zoom, measure, and annotate — seeing each other’s actions instantly.
+  </p>
+  <p>
+    Beyond image sharing, teams can collaborate on advanced visualization and AI-powered analysis, working together within the same secure, intelligent workspace.
+  </p>
+  <p>
+    This transforms multidisciplinary reviews, remote consultations, and patient discussions — streamlining decisions, improving diagnostic accuracy, and eliminating the workflow friction of traditional image-sharing systems.
+  </p>
+  <p><strong>Smarter teamwork. Faster insights. Better care.</strong></p>
+
+  <div style="text-align:center; margin-top:2rem;">
+    <video id="collabVideo" controls autoplay muted loop playsinline style="max-width:100%; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+      <source src="../assets/videos/collaborative-radiology-demo.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <p style="font-style:italic; color:#666; margin-top:0.5rem;">
+      Demonstration: real-time collaboration between clinician (tablet) and radiologist (PC)
+    </p>
+  </div>
+</section>
+
+<script>
+  // Dropdown functionality
+  function toggleDropdown(event) {
+    event.stopPropagation();
+    const dropdown = document.getElementById('confDropdown');
+    dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function closeDropdown() {
+    document.getElementById('confDropdown').style.display = 'none';
+  }
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', (event) => {
+    const dropdown = document.getElementById('confDropdown');
+    const dropdownToggle = document.querySelector('.dropdown-toggle');
+    if (!event.target.closest('.dropdown')) {
+      dropdown.style.display = 'none';
+    }
+  });
+
+  // Modal/Lightbox functionality
+  function openModal(imageSrc) {
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    modalImage.src = imageSrc;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(event) {
+    if (event && event.target.id !== 'imageModal') return;
+    const modal = document.getElementById('imageModal');
+    modal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+  }
+
+  // Close modal with Escape key
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeModal();
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const video = document.getElementById('collabVideo');
+    if (video) {
+      video.playbackRate = 1.0;
+      video.addEventListener('play', () => { video.playbackRate = 1.0; });
+    }
+  });
+</script>
+
+<hr style="margin:4rem 0; border: none; border-top: 1px solid #ddd;" />
+
+<section id="ai-workflow-showcases">
+  <h2>AI-Driven Radiology Workflow Automation — Showcase</h2>
+  <p>
+    Explore how SurfImaging’s AI automation prepares studies in advance, synchronizes collaboration, and reduces manual setup —
+    enabling faster, clearer, and more confident clinical decision-making.
+  </p>
+</section>
+
+<section class="showcase">
+  <h3>Coronary CT Angiography Review</h3>
+  <p>
+    The system automatically detects coronary centerlines, segments key vessels, and prepares CPR, MPR, and 3D views for immediate review — no manual setup required.
+  </p>
+
+  <div class="video-container">
+    <video controls autoplay muted loop playsinline>
+      <source src="../assets/videos/coronary.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</section>
+
+<section class="showcase">
+  <h3>Lung Nodule Review & Multidisciplinary Consultation</h3>
+  <p>
+    AI detects, measures, characterizes, and tracks pulmonary nodules. Radiologists, oncologists, and patients can join the same review session — remotely and in sync.
+  </p>
+
+  <div class="video-container">
+    <video controls autoplay muted loop playsinline>
+      <source src="../assets/videos/lung-nodules.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</section>
+
+<section class="showcase">
+  <h3>Anatomy Training Session</h3>
+  <p>
+    A curated CT case with organ and structure segmentation allows trainees to interactively explore anatomy in 3D and MPR — guided live by a radiologist or instructor.
+  </p>
+
+  <div class="video-container">
+    <video controls autoplay muted loop playsinline>
+      <source src="../assets/videos/anatomy-session.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 SurfImaging.ai — Empowering Radiology Through AI and Cloud
+  <div class="contact" id="contact">
+    📍 Kirkland, WA<br>
+    📧 <a href="mailto:innovation@surfimaging.ai" style="color: #ffffff;">innovation@surfimaging.ai</a>
+  </div>
+</footer>
+
+</body>
+</html>
