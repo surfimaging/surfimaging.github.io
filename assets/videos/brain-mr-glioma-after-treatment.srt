@@ -1,0 +1,67 @@
+1
+00:00:00,200 --> 00:00:01,851
+This is SurfImaging.
+
+2
+00:00:02,001 --> 00:00:07,129
+It drafts a brain MR report in your browser. Here is a glioma after treatment.
+
+3
+00:00:07,633 --> 00:00:13,103
+Drop a DICOM folder here, or open a demo study. Your images are not uploaded.
+
+4
+00:00:17,033 --> 00:00:20,881
+The four scans are recognized by their names, and you confirm them.
+
+5
+00:00:21,031 --> 00:00:26,650
+This tumor was treated. That matters, because a different AI model is used after treatment.
+
+6
+00:00:27,167 --> 00:00:28,924
+One click starts the draft.
+
+7
+00:00:29,433 --> 00:00:33,132
+The AI models run in the browser, on your own graphics card.
+
+8
+00:00:33,282 --> 00:00:34,933
+This wait is shortened here.
+
+9
+00:00:35,433 --> 00:00:42,673
+The first results show 1 mL of enhancing tissue next to a resection cavity of 2.7 mL.
+
+10
+00:00:43,200 --> 00:00:49,736
+Red is enhancing tissue. Purple is the resection cavity. Yellow is the surrounding FLAIR abnormality.
+
+11
+00:00:54,133 --> 00:00:57,811
+Then the brain structures are measured, to describe the location.
+
+12
+00:00:58,300 --> 00:01:05,348
+The draft describes remaining or recurrent abnormal tissue in the right temporal lobe, next to the lateral ventricle.
+
+13
+00:01:05,498 --> 00:01:11,714
+It also says what it cannot decide: treatment effect and tumor cannot be told apart by this method.
+
+14
+00:01:12,233 --> 00:01:16,657
+On FLAIR, the radiologist can compare the outline with the signal change.
+
+15
+00:01:20,000 --> 00:01:22,653
+Hide the outlines to see the images alone.
+
+16
+00:01:25,600 --> 00:01:31,859
+The radiologist checks each place on the images, corrects the text, and saves the reviewed report.
+
+17
+00:01:35,600 --> 00:01:40,536
+SurfImaging prepares the draft, and the radiologist has the last word.

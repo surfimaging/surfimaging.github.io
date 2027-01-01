@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:01.851
+This is SurfImaging.
+
+00:00:02.001 --> 00:00:06.275
+It drafts a brain MR report in your browser. Here is an acute stroke.
+
+00:00:06.767 --> 00:00:12.236
+Drop a DICOM folder here, or open a demo study. Your images are not uploaded.
+
+00:00:14.400 --> 00:00:21.469
+A stroke draft needs two scans: diffusion-weighted images, and the ADC map. You confirm that they are right.
+
+00:00:21.967 --> 00:00:23.724
+One click starts the draft.
+
+00:00:24.233 --> 00:00:27.932
+The AI models run in the browser, on your own graphics card.
+
+00:00:28.082 --> 00:00:31.418
+For a stroke, this takes only seconds on a fast computer.
+
+00:00:31.933 --> 00:00:40.837
+The draft reports suspected acute ischemia: 5.5 mL in 32 areas, in both hemispheres, with more on the left.
+
+00:00:41.367 --> 00:00:47.305
+Vessels, hemorrhage, and everything else these two scans cannot answer are listed as not assessed.
+
+00:00:47.800 --> 00:00:52.416
+The largest areas are listed below. Show takes you to each one on the images.
+
+00:00:53.933 --> 00:00:58.037
+Bright signal on diffusion is outlined in red, slice by slice.
+
+00:01:02.700 --> 00:01:07.679
+On the ADC map, the radiologist can check whether the same areas are dark.
+
+00:01:08.200 --> 00:01:10.853
+Hide the outlines to see the images alone.
+
+00:01:13.933 --> 00:01:20.192
+The radiologist checks each place on the images, corrects the text, and saves the reviewed report.
+
+00:01:23.400 --> 00:01:28.336
+SurfImaging prepares the draft, and the radiologist has the last word.

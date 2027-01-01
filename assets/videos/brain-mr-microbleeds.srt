@@ -1,0 +1,55 @@
+1
+00:00:00,200 --> 00:00:01,851
+This is SurfImaging.
+
+2
+00:00:02,001 --> 00:00:07,150
+It drafts a brain MR report in your browser. Here, it looks for microbleeds.
+
+3
+00:00:07,667 --> 00:00:13,136
+Drop a DICOM folder here, or open a demo study. Your images are not uploaded.
+
+4
+00:00:15,900 --> 00:00:22,244
+One scan is enough: a susceptibility-weighted image, or SWI. You confirm that it is right.
+
+5
+00:00:22,733 --> 00:00:24,491
+One click starts the draft.
+
+6
+00:00:25,000 --> 00:00:28,699
+The AI models run in the browser, on your own graphics card.
+
+7
+00:00:28,849 --> 00:00:33,038
+The brain is separated from the skull, and then searched for microbleeds.
+
+8
+00:00:33,533 --> 00:00:39,899
+The draft reports 9 possible microbleeds, in both hemispheres, to be confirmed on the images.
+
+9
+00:00:40,400 --> 00:00:43,992
+Each one is listed with its size. Show takes you straight to it.
+
+10
+00:00:44,142 --> 00:00:47,777
+These spots are only a few millimeters wide, and easy to miss.
+
+11
+00:00:51,533 --> 00:00:58,325
+Small vessels and calcifications can look the same. So you keep a finding, mark it as unsure, or dismiss it.
+
+12
+00:00:58,833 --> 00:01:01,487
+Hide the outlines to see the images alone.
+
+13
+00:01:04,300 --> 00:01:10,559
+The radiologist checks each place on the images, corrects the text, and saves the reviewed report.
+
+14
+00:01:11,733 --> 00:01:16,669
+SurfImaging prepares the draft, and the radiologist has the last word.

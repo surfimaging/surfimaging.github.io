@@ -8,9 +8,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <script>
     // surfimaging.ai opens SurfImaging Lite. The company homepage moved to /company/, so its old section links go there.
-    const companySections = ["surfconnect", "why", "team-legacy", "whx-dubai-2026", "rsna2025", "product-features",
+    const companySections = ["surflite", "surfconnect", "marketplace", "why", "team-legacy", "product-features",
       "collaborative-radiology", "ai-workflow-showcases", "contact"];
-    location.replace(companySections.includes(location.hash.slice(1))
+    const eventSections = ["whx-dubai-2026", "rsna2025"];
+    location.replace(eventSections.includes(location.hash.slice(1))
+      ? "company/events.html" + location.hash
+      : companySections.includes(location.hash.slice(1))
       ? "company/" + location.hash
       : "https://lite.surfimaging.ai/" + location.search + location.hash);
   </script>

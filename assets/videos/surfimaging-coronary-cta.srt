@@ -1,0 +1,71 @@
+1
+00:00:00,200 --> 00:00:01,851
+This is SurfImaging.
+
+2
+00:00:02,001 --> 00:00:07,342
+Coronary CTA: from a DICOM folder to a coronary review, in your browser.
+
+3
+00:00:07,833 --> 00:00:14,967
+Drop the folder of a coronary CT scan on the page. The images are not uploaded. They stay on your computer.
+
+4
+00:00:15,467 --> 00:00:20,872
+SurfImaging starts by itself. The AI runs on your own graphics card.
+
+5
+00:00:21,022 --> 00:00:27,665
+It finds the coronary arteries and the heart chambers, and then measures the vessels. This wait is shortened here.
+
+6
+00:00:28,167 --> 00:00:36,388
+The results open together: the CT slices, the heart in 3D, and the left anterior descending artery along its full length.
+
+7
+00:00:36,900 --> 00:00:42,071
+In 3D, the arteries are already named. Turn the heart to look at them from any side.
+
+8
+00:00:46,067 --> 00:00:49,467
+The heart chambers and the great vessels can be shown in color.
+
+9
+00:00:50,700 --> 00:00:53,929
+Or fade the heart, and follow the coronary tree alone.
+
+10
+00:00:55,033 --> 00:00:59,479
+Here the artery is straightened, so the whole lumen can be read from start to end.
+
+11
+00:00:59,629 --> 00:01:06,378
+Move along it, and the cross sections and the CT slices follow. Area and diameter are plotted beside it.
+
+12
+00:01:08,533 --> 00:01:14,792
+The vessel diagram opens any other artery with one click. This is the right coronary artery.
+
+13
+00:01:15,300 --> 00:01:21,196
+Coronary findings lists possible narrowings, the most marked first, with their segment and degree.
+
+14
+00:01:21,346 --> 00:01:25,685
+One click takes you there in every view. This one is in the mid LAD.
+
+15
+00:01:26,200 --> 00:01:28,853
+Plaque is measured too, by type and volume.
+
+16
+00:01:29,003 --> 00:01:33,875
+Here, a plaque near the start of the LAD is outlined in the cross sections.
+
+17
+00:01:35,400 --> 00:01:38,352
+And the heart chambers are listed with their volumes.
+
+18
+00:01:41,400 --> 00:01:46,251
+SurfImaging. Open your browser, drop a folder, and start your review.

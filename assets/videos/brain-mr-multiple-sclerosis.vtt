@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:01.851
+This is SurfImaging.
+
+00:00:02.001 --> 00:00:07.705
+It drafts a brain MR report in your browser. Here is a patient with multiple sclerosis.
+
+00:00:08.200 --> 00:00:13.669
+Drop a DICOM folder here, or open a demo study. Your images are not uploaded.
+
+00:00:17.933 --> 00:00:23.381
+Two scans are enough to measure white matter changes: T1 and FLAIR. You confirm them.
+
+00:00:23.900 --> 00:00:25.657
+One click starts the draft.
+
+00:00:26.167 --> 00:00:29.865
+The AI models run in the browser, on your own graphics card.
+
+00:00:30.015 --> 00:00:31.666
+This wait is shortened here.
+
+00:00:32.167 --> 00:00:37.700
+The white matter changes come first: 25 mL in 193 areas.
+
+00:00:38.200 --> 00:00:42.389
+Each one is outlined in blue, and can be followed from slice to slice.
+
+00:00:49.133 --> 00:00:53.259
+Then the brain structures, the ventricles, and the hippocampi are measured.
+
+00:00:53.767 --> 00:01:01.327
+The draft says in which lobes most of the changes are, and gives the volumes of both lateral ventricles and hippocampi.
+
+00:01:01.477 --> 00:01:08.375
+It does not name a cause. White matter changes are not specific, and that is for the radiologist to judge.
+
+00:01:08.900 --> 00:01:12.215
+FLAIR shows the changes best, with the same outlines.
+
+00:01:16.567 --> 00:01:19.476
+The measured brain structures can be shown as well.
+
+00:01:23.733 --> 00:01:29.992
+The radiologist checks each place on the images, corrects the text, and saves the reviewed report.
+
+00:01:33.633 --> 00:01:38.569
+SurfImaging prepares the draft, and the radiologist has the last word.
